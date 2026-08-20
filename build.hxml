@@ -1,0 +1,70 @@
+# Fixtures are compiled in as resources rather than read from disk: the JS
+# target has no filesystem without extra libs, and a deleted fixture becomes a
+# compile error naming the file instead of a silently-skipped test.
+
+# smoke: interp (runs immediately)
+-cp src
+-main breakdex.Main
+--interp
+
+--next
+
+# smoke: js
+-cp src
+-main breakdex.Main
+-js bin/breakdex.js
+
+--next
+
+# smoke: cpp
+-cp src
+-main breakdex.Main
+-cpp bin/cpp
+
+--next
+
+# conformance: js
+-cp src
+-main breakdex.Conformance
+-resource fixtures/moves.json@moves
+-resource fixtures/review_events.json@reviewEvents
+-js bin/conformance.js
+
+--next
+
+# conformance: cpp
+-cp src
+-main breakdex.Conformance
+-resource fixtures/moves.json@moves
+-resource fixtures/review_events.json@reviewEvents
+-cpp bin/cppconf
+
+--next
+
+# spike frame: js (the iOS spike's frame must be byte-stable like a wire record)
+-cp src
+-main breakdex.ios.Spike
+-js bin/spike.js
+
+--next
+
+# spike frame: cpp
+-cp src
+-main breakdex.ios.Spike
+-cpp bin/cppspike
+
+--next
+
+# fsrs conformance: js
+-cp src
+-main breakdex.FsrsConformance
+-resource fixtures/fsrs_steps.json@fsrsSteps
+-js bin/fsrsconf.js
+
+--next
+
+# fsrs conformance: cpp
+-cp src
+-main breakdex.FsrsConformance
+-resource fixtures/fsrs_steps.json@fsrsSteps
+-cpp bin/cppfsrs

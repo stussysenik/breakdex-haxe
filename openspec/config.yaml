@@ -1,0 +1,62 @@
+schema: spec-driven
+
+context: |
+  Breakdex-Haxe — the breakdancing training app (move catalog, combos, FSRS
+  2.0 spaced repetition, video-first, offline-first) rebuilt in Haxe on the
+  Valoric substrate, targeting native-iOS parity.
+
+  SOURCE OF TRUTH: read DOCS/BREAKDEX-HAXE.md before authoring any artifact —
+  thesis, two-track model (Track A: this app; Track B: DOCS/VALORIC-DELTAS.md
+  fed back to ~/Desktop/valoric), architecture layers, milestones M0–M6.
+  DOCS/DECISIONS.md tracks decision status; only the user promotes to agreed.
+
+  Tech stack:
+  - Haxe 4.3 for everything (D1): one codebase to --interp / JS / C++ (hxcpp),
+    byte parity across targets is a standing gate. Objective-C only at the iOS
+    platform boundary (Metal backend host, capability FFI).
+  - Canon laws (inherited from Valoric): closed algebra — discriminated
+    unions, branded ids, invalid states unrepresentable; option over sentinel;
+    exhaustive matching; canonical byte-stable JSON (adopted from
+    valoric/kernel/canonical, D7); event-sourced mutation.
+  - Shared backend (D2/D3): self-hosted Appwrite + Dart functions, unchanged.
+    Wire contract = envelope {id, userId, updatedAt, clientOpId, payload} +
+    Flutter codec payloads (breakdex-flutter/lib/core/sync/codecs/). Clients
+    push append-only reviewEvents and pull server-derived fsrsCards. Golden
+    fixtures from the Flutter codecs are the conformance oracle.
+  - Rendering (D4): inert DrawCmd scene over the swappable Backend seam
+    (valoric/ui/Backend.hx lineage). Canvas2D for the dev/web workbench,
+    Metal + UIKit host for iOS. Tokens are the sole value source (D6, Face
+    Law): face/tokens.json carries Breakdex's design system — 60/30/10 blue
+    #1F5EFF, learning-state and rating semantics with Okabe–Ito alternates,
+    4..64 space lattice, Fluid/Morph motion doctrine.
+  - Reference implementation: ~/Desktop/breakdex-flutter stays alive as the
+    parity oracle and second sync client (D5); it is never modified from here.
+
+  Roles:
+  - Teacher sessions author specs/proposals only — zero implementation code.
+  - Student sessions implement exactly one approved change.
+  - A spec must be self-contained: implementable by a model that never saw
+    the originating conversation. Ambiguity in a spec is a bug in the spec.
+  - Milestones are burst-sized and gate-verified: [x] means
+    verified-and-wired; gates print what they did not prove.
+
+rules:
+  proposal:
+    - Include a "Non-goals" section
+    - One subsystem per change — decompose rather than bundle
+    - State which decisions (DOCS/DECISIONS.md) the change depends on; a
+      change may not proceed to spec while a dependency is contested
+    - If the change reveals a substrate gap, record it in
+      DOCS/VALORIC-DELTAS.md rather than growing engine complexity here
+  specs:
+    - Define public interfaces as closed algebraic types in Haxe (enums /
+      tagged unions, branded abstracts, Option over sentinel) so illegal
+      implementations are unrepresentable
+    - Every requirement testable; no TBDs
+    - Wire-schema work requires canonical byte-stable form and golden-fixture
+      round-trip tests against the Flutter codecs — the wire schema is the
+      interoperability contract
+  tasks:
+    - Small, independently verifiable steps sized to one burst
+    - Every task names its exact files and its verifying gate/test
+    - Never commit or stage — the user reviews and commits manually

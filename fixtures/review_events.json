@@ -1,0 +1,35 @@
+[
+  {
+    "id": "review-again-move",
+    "userId": "fixture-user",
+    "updatedAt": 1753660800000,
+    "clientOpId": "review-again-move",
+    "payload": {
+      "entityId": "move-full",
+      "entityType": "move",
+      "rating": 0
+    }
+  },
+  {
+    "id": "review-good-move",
+    "userId": "fixture-user",
+    "updatedAt": 1753747200000,
+    "clientOpId": "review-good-move",
+    "payload": {
+      "entityId": "move-minimal",
+      "entityType": "move",
+      "rating": 2
+    }
+  },
+  {
+    "id": "review-easy-combo",
+    "userId": "fixture-user",
+    "updatedAt": 1753833600000,
+    "clientOpId": "review-easy-combo",
+    "payload": {
+      "entityId": "combo-001",
+      "entityType": "combo",
+      "rating": 3
+    }
+  }
+]

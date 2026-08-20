@@ -1,0 +1,4 @@
+bin/
+tools/fixtures/.dart_tool/
+tools/fixtures/pubspec.lock
+tools/fixtures/.flutter-plugins-dependencies

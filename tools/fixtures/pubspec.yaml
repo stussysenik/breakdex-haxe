@@ -1,0 +1,23 @@
+name: breakdex_fixtures
+description: >-
+  Golden-fixture generator for breakdex-haxe. Drives the REAL codecs in
+  ~/Desktop/breakdex-flutter (read-only path dependency, D5) so the fixtures
+  under ../../fixtures/ are oracle output, never hand-authored.
+publish_to: "none"
+version: 0.0.0
+
+environment:
+  sdk: ^3.11.1
+
+dependencies:
+  breakdex:
+    path: ../../../breakdex-flutter
+  flutter:
+    sdk: flutter
+  # Pinned to the version breakdex-flutter resolves, so the FSRS fixtures are
+  # produced by the exact scheduler the shipping client schedules with.
+  fsrs: ^2.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

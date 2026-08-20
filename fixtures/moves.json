@@ -1,0 +1,77 @@
+[
+  {
+    "id": "move-minimal",
+    "userId": "fixture-user",
+    "updatedAt": 1700000001000,
+    "clientOpId": "backfill:move:move-minimal",
+    "payload": {
+      "name": "Six Step",
+      "learningState": "NEW",
+      "category": "footwork",
+      "videoPath": null,
+      "originalVideoName": null,
+      "managedAlbumAssetId": null,
+      "managedAlbumFilename": null,
+      "managedAlbumName": null,
+      "notes": null,
+      "imagePaths": null,
+      "contentHash": null,
+      "count": 4,
+      "videoFileSize": null,
+      "archivedAt": null,
+      "archiveReason": null,
+      "videoCreationDate": null,
+      "createdAt": 1700000000000
+    }
+  },
+  {
+    "id": "move-full",
+    "userId": "fixture-user",
+    "updatedAt": 1753660800000,
+    "clientOpId": "backfill:move:move-full",
+    "payload": {
+      "name": "Air Flare",
+      "learningState": "LEARNING",
+      "category": "power",
+      "videoPath": "videos/air-flare.mp4",
+      "originalVideoName": "IMG_4821.MOV",
+      "managedAlbumAssetId": "A1B2C3D4-0000-4000-8000-000000000001/L0/001",
+      "managedAlbumFilename": "air-flare.mov",
+      "managedAlbumName": "Breakdex",
+      "notes": "Keep hips high.\nQuote: \"drive the shoulder\"\tTab\\Backslash",
+      "imagePaths": "[\"thumbs/af-1.jpg\",\"thumbs/af-2.jpg\"]",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "count": 8,
+      "videoFileSize": "9007199254740993",
+      "archivedAt": 1753660800000,
+      "archiveReason": "superseded by re-shoot",
+      "videoCreationDate": 1690000000000,
+      "createdAt": 1690000000000
+    }
+  },
+  {
+    "id": "move-custom-state",
+    "userId": "fixture-user",
+    "updatedAt": 1710000005000,
+    "clientOpId": "backfill:move:move-custom-state",
+    "payload": {
+      "name": "Windmill",
+      "learningState": "FLOW",
+      "category": "power",
+      "videoPath": null,
+      "originalVideoName": null,
+      "managedAlbumAssetId": null,
+      "managedAlbumFilename": null,
+      "managedAlbumName": null,
+      "notes": null,
+      "imagePaths": null,
+      "contentHash": null,
+      "count": 6,
+      "videoFileSize": null,
+      "archivedAt": null,
+      "archiveReason": null,
+      "videoCreationDate": null,
+      "createdAt": 1710000000000
+    }
+  }
+]
